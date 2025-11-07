@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpg" href="images/quiz game.png"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Quiz game</title>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950">
+
+    <div class="wrapper w-3/5 max-[900px]:w-4/5 max-[700px]:w-9/10 rounded-lg bg-zinc-900 text-gray-100 border border-indigo-400" id="wrapper">
+    <!-- Start Config Menu -->
+        <div class="config-menu p-3" id="configMenu">
+        <h2 class="text-center text-4xl max-[700px]:text-3xl font-bold my-5 w-2/5 max-[700px]:w-4/5 mx-auto border-b border-white pb-5">Quiz Game</h2>
+        <div class="categories-container p-3 text-xl max-[700px]:text-lg" id="categoriesContainer">
+            <h3 class="text-center mb-10 text-2xl max-[700px]:text-2xl font-semibold">select category</h3>
+            <ul class="categories grid grid-cols-2 gap-6 max-[700px]:gap-3 w-9/10 mx-auto" id="categories">
+                <li class="history cursor-pointer text-center border border-indigo-900 p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="history">History</li>
+                <li class="football cursor-pointer text-center border border-indigo-900 p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="football">Football</li>
+                <li class="programming cursor-pointer text-center border border-indigo-900 p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="programming">Programming</li>
+                <li class="math text-center cursor-pointer border border-indigo-900 p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="math">Mathematics</li>
+            </ul>
+        </div>
+        <div class="difficulty-container p-3 text-xl max-[700px]:text-lg" id="difficultyContainer">
+            <h3 class="text-center mb-10 text-2xl max-[700px]:text-2xl max-[700px]:mt-3 font-semibold">select difficulty</h3>
+            <ul class="difficulty flex justify-center gap-25 max-[700px]:gap-5" id="difficulty">
+                <li class="easy cursor-pointer border border-indigo-900 py-3 px-6 max-[700px]:p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="easy">Easy</li>
+                <li class="medium cursor-pointer border border-indigo-900 py-3 px-6 max-[700px]:p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="medium">Medium</li>
+                <li class="hard cursor-pointer border border-indigo-900 py-3 px-6 max-[700px]:p-3 rounded-lg hover:bg-blue-700 transition-all duration-350" id="hard">Hard</li>
+            </ul>
+        </div>
+        <button class="start-btn block mx-auto text-center cursor-not-allowed text-2xl max-[700px]:text-xl my-5 border border-indigo-900 px-10 py-3 rounded-lg transition-all duration-350 text-zinc-500" id="startBtn" disabled>Start</button>
+    </div>
+        <!-- End Config Menu -->
+        <!-- Start quiz -->
+<div class="quiz p-5 hidden" id="quiz">
+    <div class="headera-and-timer flex justify-between border-b border-white p-2" id="headerAndTimer">
+        <h2 class="category-title text-4xl max-[700px]:text-3xl font-bold p-3" id="categoryTitle"></h2>
+        <p class="timer flex items-center text-lg bg-gray-950 rounded-lg px-2 py-1" id="timer"></p>
+    </div>
+    <div class="question text-3xl max-[700px]:text-2xl font-semibold my-5" id="question"></div>
+    <div class="choices border-b border-white pb-2" id="choices">
+        <p class="choice cursor-pointer text-xl max-[700px]:text-lg p-3 border border-white rounded-sm my-3 hover:bg-zinc-800 transition-all duration-250" id="choice1"></p>
+        <p class="choice cursor-pointer text-xl max-[700px]:text-lg p-3 border border-white rounded-sm my-3 hover:bg-zinc-800 transition-all duration-250" id="choice2"></p>
+        <p class="choice cursor-pointer text-xl max-[700px]:text-lg p-3 border border-white rounded-sm my-3 hover:bg-zinc-800 transition-all duration-250" id="choice3"></p>
+        <p class="choice cursor-pointer text-xl max-[700px]:text-lg p-3 border border-white rounded-sm my-3 hover:bg-zinc-800 transition-all duration-250" id="choice4"></p>
+    </div>
+    <div class="footer mt-3 text-lg flex justify-between items-center" id="footer">
+        <p id="questionNumText"></p>
+        <button class="next-btn border border-transparent rounded-sm bg-blue-700 p-3 hover:bg-blue-800 transition-all duration-250 cursor-pointer hidden" id="nextBtn">Next <i class="fa-solid fa-right-long ml-1"></i></button>
+    </div>
+</div>
+<!-- End quiz -->
+<!-- End game -->
+<div class="end-game hidden justify-center items-center flex-col gap-5 p-5" id="endGame">
+    <h3 class="end-game-heading text-center text-3xl font-bold" id="endGameHeading"></h3>
+    <p class="answers-result text-center text-xl" id="answersResult"></p>
+    <button class="restart-btn text-lg border border-transparent rounded-sm bg-blue-700 p-3 hover:bg-blue-800 transition-all duration-250 cursor-pointer" id="restartBtn">Play again <i class="fa-solid fa-rotate-left ml-1"></i></button>
+</div>
+<!-- End game -->
+</div>
+
+<!-- Sounds -->
+    <audio id="rightAnswerSound" src="sounds/right-answer-sound.mp3"></audio>
+    <audio id="wrongAnswerSound" src="sounds/wrong-answer-sound.mp3"></audio>
+<!-- Sounds -->
+
+
+
+    <script src="questions.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
